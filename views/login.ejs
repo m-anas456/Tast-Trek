@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="profile-card">
+      <div class="page-header">
+        <p class="eyebrow">CRUD App</p>
+        <h1>Sign In</h1>
+        <p class="subtitle"><%= typeof message !== 'undefined' ? message : 'Enter credentials to continue' %></p>
+      </div>
+
+      <div class="form-card">
+        <form class="profile-form" action="/login" method="post">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="john@example.com" required>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Enter password" required>
+          </label>
+
+          <div class="form-footer">
+            <p>Don't have an account? <a href="/">Create one</a></p>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <button type="submit">Sign In</button>
+              <a href="/allusers" style="padding:12px 18px;border-radius:12px;background:transparent;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Browse</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

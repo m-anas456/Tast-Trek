@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users - CRUD App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main class="users-page">
+        <div class="users-header">
+            <h1>All Users</h1>
+            <p>Browse all created profiles</p>
+            <a href="/" class="btn-back">+ Add New User</a>
+        </div>
+
+        <div class="users-grid">
+            <% if (users && users.length > 0) { %>
+                <% users.forEach(user => { %>
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <img src="<%= user.imageurl %>" alt="<%= user.name %>" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%230ea5e9%22/%3E%3Ctext x=%2250%22 y=%2255%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22white%22 font-family=%22Arial%22%3E<%= user.name.charAt(0).toUpperCase() %>%3C/text%3E%3C/svg%3E'">
+                        </div>
+                        <div class="user-info">
+                            <h3 class="user-name"><%= user.name %></h3>
+                            <p class="user-username">@<%= user.username %></p>
+                            <p class="user-email"><%= user.email %></p>
+                        </div>
+                        <div class="user-actions">
+                            <a href="/update/<%= user._id %>" class="btn-action btn-update">Update</a>
+                            <a href="/delete/<%= user._id %>" class="btn-action btn-delete">Delete</a>
+                            <a href="/logout/<%= user._id %>" class="btn-action btn-logout">Logout</a>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="empty-state">
+                    <p>No users yet. <a href="/">Create your first user</a></p>
+                </div>
+            <% } %>
+        </div>
+    </main>
+</body>
+</html>

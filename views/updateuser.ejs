@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update User</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="profile-card">
+      <div class="page-header">
+        <p class="eyebrow">CRUD App</p>
+        <h1>Update User</h1>
+        <p class="subtitle">Modify user information and save changes</p>
+      </div>
+
+      <div class="form-card">
+        <form class="profile-form" action="/update/<%= user._id %>" method="post">
+          <div class="field-grid">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="name" placeholder="John Doe" value="<%= user.name %>">
+            </label>
+
+            <label class="field">
+              <span>Username</span>
+              <input type="text" name="username" placeholder="johndoe" value="<%= user.username %>">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="john@example.com" value="<%= user.email %>">
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Enter new password" value="<%= user.password %>">
+          </label>
+
+          <label class="field">
+            <span>Image URL for PFP</span>
+            <input type="url" name="imageurl" placeholder="https://..." value="<%= user.imageurl %>">
+          </label>
+
+          <div class="form-footer">
+            <p>Update user details and save your changes.</p>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <button type="submit">Save Changes</button>
+              <a href="/" style="padding: 14px 22px; border-radius: 18px; background: #e2e8f0; color: #0f172a; text-decoration: none; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.2s ease, background-color 0.2s ease;" onmouseover="this.style.background='#cbd5e1'" onmouseout="this.style.background='#e2e8f0'">Cancel</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
