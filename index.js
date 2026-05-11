@@ -1,13 +1,21 @@
 const express = require('express');
 const path = require('path');
-const userModel = require('./models/user');
-const user = require('./models/user');
+require('dotenv').config();
+const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/userdb';
+
+mongoose.connect(MONGODB_URI)
+	.then(() => console.log('Connected to MongoDB'))
+	.catch((err) => console.error('MongoDB connection error:', err));
+
+const userModel = require('./models/user');
 
 
 app.set('view engine', 'ejs');
@@ -39,7 +47,7 @@ app.post('/create',async (req,res)=>{
 		imageurl
 	})
 
-	const token = jwt.sign({email},'secretkey')
+	const token = jwt.sign({email}, process.env.JWT_SECRET || 'secretkey')
 
 	res.cookie("jwttoken",token)
 	res.redirect('/allusers')
@@ -80,7 +88,7 @@ app.post('/login',async (req,res)=>{
 
 	const result = await bcrypt.compare(password, getuser.password);
 	if(result) {
-		const token = jwt.sign({email:getuser.email},'secretkey');
+		const token = jwt.sign({email:getuser.email}, process.env.JWT_SECRET || 'secretkey');
 		res.cookie("jwttoken",token);
 		return res.send('welcome user');
 	}
